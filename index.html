@@ -27,6 +27,7 @@
   --pink:#fb7185;
   --grad:linear-gradient(135deg,#5eead4 0%,#7dd3fc 45%,#a78bfa 100%);
   --grad-glow:linear-gradient(135deg,rgba(94,234,212,.25),rgba(167,139,250,.25));
+  --grad-avatar:linear-gradient(135deg,#a78bfa 0%,#7c3aed 100%);
   --shadow-card:0 20px 60px -20px rgba(0,0,0,.8);
   --shadow-btn:0 8px 24px -10px rgba(125,211,252,.5);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -119,9 +120,11 @@ a{text-decoration:none;color:inherit}
 }
 .side-foot:hover{border-color:var(--border-2);background:var(--surface-2)}
 .avatar{
-  width:36px;height:36px;border-radius:50%;background:var(--grad);color:#06070d;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--grad-avatar);color:#fff;
   display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0;
   font-family:'Space Grotesk',sans-serif;
+  box-shadow:0 6px 18px -8px rgba(124,58,237,.7);
 }
 .side-foot-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-foot-email{font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
@@ -141,7 +144,6 @@ a{text-decoration:none;color:inherit}
 .topbar-logo svg{height:30px;width:auto;display:block}
 .topbar-title span{font-size:11.5px;color:var(--text-3);font-weight:500}
 
-/* NOVO: profile chip no topbar ao lado do logo */
 .topbar-brand-row{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:nowrap}
 .topbar-user{
   display:inline-flex;align-items:center;gap:7px;
@@ -155,11 +157,12 @@ a{text-decoration:none;color:inherit}
 .topbar-user:hover{border-color:var(--border-2);background:var(--surface-2)}
 .topbar-user-avatar{
   width:22px;height:22px;border-radius:50%;
-  background:var(--grad);color:#06070d;
+  background:var(--grad-avatar);color:#fff;
   display:grid;place-items:center;
   font-weight:700;font-size:10.5px;
   font-family:'Space Grotesk',sans-serif;
   flex-shrink:0;
+  box-shadow:0 4px 12px -6px rgba(124,58,237,.7);
 }
 .topbar-user-name{
   font-size:12px;font-weight:600;
@@ -419,15 +422,22 @@ select.input option{background:#141722;color:var(--text)}
   padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);
 }
 .bible-controls .input{flex:1;min-width:120px}
-.bible-controls .input.speed{flex:none;width:130px}
-.bible-audio-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;
-  background:var(--grad-glow);border:1px solid var(--border);color:var(--text);
-  font-size:13px;font-weight:600;transition:all .2s var(--ease);
-}
-.bible-audio-btn:hover{background:rgba(94,234,212,.15);border-color:rgba(94,234,212,.4)}
-.bible-audio-btn.playing{background:var(--cyan);color:#06070d;border-color:transparent}
-.bible-audio-btn svg{width:16px;height:16px}
+.bible-search{margin:-2px 0 16px}
+.bible-search-form{display:flex;gap:8px;align-items:center}
+.bible-search-form .input{min-width:0;flex:1}
+.bible-search-submit{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#06070d;box-shadow:var(--shadow-btn);flex-shrink:0}
+.bible-search-submit svg{width:19px;height:19px}
+.bible-search-results{display:grid;gap:7px;margin-top:10px;max-height:320px;overflow:auto}
+.bible-search-status{font-size:12px;color:var(--text-2);padding:4px 2px}
+.bible-search-result{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border-radius:12px;background:var(--surface);border:1px solid var(--border);transition:all .2s var(--ease)}
+.bible-search-result:hover{background:var(--surface-2);border-color:var(--border-2)}
+.bible-search-result strong{font-size:12px;color:var(--cyan)}
+.bible-search-result span{font-size:12.5px;line-height:1.5;color:var(--text-2)}
+.bible-text .verse.search-highlight{background:rgba(94,234,212,.12);border-radius:8px;padding:4px 8px;box-shadow:inset 0 0 0 1px rgba(94,234,212,.2)}
+.bible-audio-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 14px}
+.bible-audio-controls .btn{min-height:40px}
+.bible-audio-status{font-size:12px;color:var(--text-3);flex:1;min-width:140px}
+.bible-text .verse.audio-reading{background:rgba(167,139,250,.14);border-radius:8px;padding:4px 8px;box-shadow:inset 0 0 0 1px rgba(167,139,250,.3)}
 .bible-nav{display:flex;gap:10px;margin-bottom:14px}
 .bible-nav .btn{flex:1}
 .bible-text{
@@ -577,7 +587,7 @@ html[data-theme="light"] .ctrl-play{color:#fff}
 html[data-theme="light"] .ctrl-play svg{fill:#fff}
 html[data-theme="light"] .btn-primary{color:#0f1220}
 html[data-theme="light"] .brand-icon{color:#0f1220}
-html[data-theme="light"] .avatar{color:#0f1220}
+html[data-theme="light"] .avatar{color:#fff}
 html[data-theme="light"] .yt-cat-badge{color:#fff}
 html[data-theme="light"] .yt-cat-badge[data-cat="Músicas"]{color:#06070d}
 html[data-theme="light"] .bible-hero{background:linear-gradient(180deg,rgba(94,234,212,.1),transparent 70%),var(--surface)}
@@ -623,7 +633,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .bible-text{padding:20px;font-size:15px;line-height:1.8}
   .bible-controls{padding:12px}
   .bible-controls .input{min-width:100px}
-  .bible-controls .input.speed{width:110px}
   .bible-hero{padding:32px 18px}
   .bible-hero h3{font-size:19px}
   .player{
@@ -651,8 +660,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .song-name{font-size:13px}
   .yt-grid{grid-template-columns:repeat(2,1fr)}
   .bible-version-grid{grid-template-columns:1fr 1fr}
-  .bible-controls .input.speed{width:100%;flex:1 1 100%}
-  .bible-audio-btn{flex:1;justify-content:center}
   .mobile-play .ctrl{width:33px;height:33px}
   .mobile-play .ctrl-play{width:42px;height:42px}
   .bible-text{font-size:14.5px;padding:16px}
@@ -936,7 +943,7 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
             <h3>Bíblia Sagrada Offline</h3>
-            <p>Baixe os 66 livros completos e leia ou ouça onde quiser, sem internet. Escolha a versão:</p>
+            <p>Baixe os 66 livros completos e leia onde quiser, sem internet. Escolha a versão:</p>
             <div class="bible-version-grid" id="bibleVersionGrid">
               <div class="bible-version-option selected" data-ver="nvi">
                 <div class="ver-abbr">NVI</div>
@@ -984,28 +991,31 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
             <div class="bible-controls">
               <select class="input" id="bibleBookSelect" aria-label="Livro"></select>
               <select class="input" id="bibleChapterSelect" aria-label="Capítulo"></select>
-              <select class="input speed" id="bibleSpeedSelect" aria-label="Velocidade do áudio">
-                <option value="0.75">Lenta</option>
-                <option value="1.0" selected>Normal</option>
-                <option value="1.25">Rápida</option>
-                <option value="1.5">Muito Rápida</option>
-              </select>
-              <button class="bible-audio-btn" id="bibleAudioBtn" aria-label="Ouvir capítulo">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="6 4 20 12 6 20"/></svg>
-                Ouvir
-              </button>
-              <button class="bible-audio-btn" id="bibleTestBtn" title="Testar voz em português" aria-label="Testar voz em português" style="padding:8px 12px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                </svg>
-                Testar
-              </button>
+            </div>
+
+            <div class="bible-search">
+              <form class="bible-search-form" id="bibleSearchForm">
+                <input class="input" id="bibleSearchInput" type="search" placeholder="Buscar palavra ou referência (ex.: João 3:16)" aria-label="Buscar versículos e capítulos">
+                <button class="bible-search-submit" type="submit" title="Buscar na Bíblia" aria-label="Buscar na Bíblia">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                </button>
+              </form>
+              <div class="bible-search-results" id="bibleSearchResults" aria-live="polite"></div>
             </div>
 
             <div class="bible-nav">
               <button class="btn" id="biblePrevBtn">← Anterior</button>
               <button class="btn" id="bibleNextBtn">Próximo →</button>
+            </div>
+
+            <div class="bible-audio-controls">
+              <button class="btn btn-primary" id="bibleSpeakBtn" type="button" aria-label="Ouvir capítulo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Ouvir capítulo
+              </button>
+              <button class="btn" id="biblePauseBtn" type="button" disabled>Pausar</button>
+              <button class="btn" id="bibleStopBtn" type="button" disabled>Parar</button>
+              <span class="bible-audio-status" id="bibleAudioStatus" aria-live="polite">Ouça o capítulo selecionado</span>
             </div>
 
             <div class="bible-text" id="bibleText">
@@ -1170,10 +1180,10 @@ async function idbDel(store, key) {
 }
 
 const LS_KEYS = {
-  songs: 'daplay.songs.v6',
-  favorites: 'daplay.favorites.v6',
-  profile: 'daplay.profile.v6',
-  ytVideos: 'daplay.ytvideos.v6',
+  songs: 'daplay.empty.songs.v7',
+  favorites: 'daplay.empty.favorites.v7',
+  profile: 'daplay.empty.profile.v7',
+  ytVideos: 'daplay.empty.ytvideos.v7',
   bibleVersion: 'daplay.bibleVersion.v2',
   bibleVersionKey: 'daplay.bibleVersionKey.v2'
 };
@@ -1208,11 +1218,56 @@ const state = {
 ['songs','favorites','ytVideos'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
 
 let ytFilter = 'all';
-let currentUtterance = null;
 
 const audio = new Audio();
 audio.preload = 'metadata';
 audio.volume = 0.8;
+
+function updateMediaSessionPosition() {
+  if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+  if (!isFinite(audio.duration) || audio.duration <= 0) return;
+  try {
+    navigator.mediaSession.setPositionState({ duration: audio.duration, position: Math.min(audio.currentTime || 0, audio.duration), playbackRate: audio.playbackRate || 1 });
+  } catch (e) {}
+}
+
+function updateMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const session = navigator.mediaSession;
+  const song = getSong(state.currentId);
+  if (!song || state.currentType !== 'local') {
+    session.metadata = null;
+    session.playbackState = 'none';
+    return;
+  }
+  if (typeof MediaMetadata !== 'undefined') session.metadata = new MediaMetadata({ title: song.name, artist: song.artist || 'Música local', album: 'Daplay' });
+  session.playbackState = audio.paused ? 'paused' : 'playing';
+  updateMediaSessionPosition();
+}
+
+function setupMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const session = navigator.mediaSession;
+  const handlers = {
+    play: () => {
+      if (state.currentType === 'youtube') return;
+      if (!state.currentId && state.songs.length) {
+        const queue = state.songs.map(song => song.id);
+        playSong(queue[0], queue);
+      } else if (state.currentId) audio.play().catch(() => {});
+    },
+    pause: () => audio.pause(),
+    stop: () => { audio.pause(); audio.currentTime = 0; updateMediaSessionPosition(); },
+    nexttrack: () => nextTrack(false),
+    previoustrack: () => prevTrack(),
+    seekbackward: details => { if (isFinite(audio.duration)) audio.currentTime = Math.max(0, audio.currentTime - ((details && details.seekOffset) || 10)); },
+    seekforward: details => { if (isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + ((details && details.seekOffset) || 10)); },
+    seekto: details => { if (details && isFinite(details.seekTime) && isFinite(audio.duration)) audio.currentTime = Math.max(0, Math.min(audio.duration, details.seekTime)); }
+  };
+  Object.entries(handlers).forEach(([action, handler]) => {
+    try { session.setActionHandler(action, handler); } catch (e) {}
+  });
+}
 
 const getSong = (id) => state.songs.find(s => s.id === id) || null;
 const getYtByVideoId = (videoId) => state.ytVideos.find(v => v.videoId === videoId) || null;
@@ -1234,7 +1289,7 @@ const PAGE_META = {
   home: { title: 'Início', sub: 'Sua música. Sua vibe.' },
   favorites: { title: 'Favoritas', sub: 'As músicas que você ama' },
   youtube: { title: 'YouTube', sub: 'Vídeos salvos' },
-  bible: { title: 'Bíblia Offline', sub: 'Leitura e áudio' }
+  bible: { title: 'Bíblia Offline', sub: 'Leitura' }
 };
 
 function showPage(name) {
@@ -1363,6 +1418,7 @@ function updateProgress() {
   const pct = dur > 0 ? (cur / dur) * 100 : 0;
   const bar = $('progressBar'); bar.value = pct; bar.style.setProperty('--p', pct + '%');
   $('timeCurrent').textContent = fmtTime(cur); $('timeTotal').textContent = fmtTime(dur);
+  updateMediaSessionPosition();
 }
 
 function updateVolumeUI() {
@@ -1403,6 +1459,7 @@ function renderPlayer() {
   $('repeatBtn').classList.toggle('active', state.repeat !== 'off');
   $('mobileShuffleBtn').classList.toggle('active', state.shuffle);
   $('mobileRepeatBtn').classList.toggle('active', state.repeat !== 'off');
+  updateMediaSession();
 }
 
 function buildSongRow(song, opts) {
@@ -1420,7 +1477,7 @@ function buildSongRow(song, opts) {
     '<div class="song-info"><div class="song-name">' + esc(song.name) + '</div><div class="song-meta">' + fmtTime(song.duration) + (song.size ? ' · ' + fmtSize(song.size) : '') + '</div></div>' +
     '<div class="song-actions">' +
       '<button class="icon-btn' + (isFav ? ' fav-on' : '') + '" data-act="fav" title="Favoritar" aria-label="Favoritar">' + (isFav ? ICONS.heartFill : ICONS.heart) + '</button>' +
-      (opts.showDelete ? '<button class="icon-btn danger" data-act="delete" title="Excluir" aria-label="Excluir">' + ICONS.trash + '</button>' : '') +
+      '<button class="icon-btn danger" data-act="delete" title="Excluir" aria-label="Excluir">' + ICONS.trash + '</button>' +
     '</div>';
   return row;
 }
@@ -1438,7 +1495,6 @@ function renderFavorites() {
   favs.forEach(song => list.appendChild(buildSongRow(song)));
 }
 
-/* CORRIGIDO: mostra TODAS as músicas, sem limite de 6 */
 function renderRecent() {
   const list = $('recentList'); if (!list) return;
   const all = state.songs.slice().sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
@@ -1649,7 +1705,6 @@ async function loadBibleFromStorage() {
 async function removeBible() {
   if (!confirm('Remover a Bíblia baixada? Você poderá instalá-la novamente depois.')) return;
   try {
-    stopBibleSpeech();
     await idbDel('meta', 'bibleData');
     localStorage.removeItem(LS_KEYS.bibleVersion);
     localStorage.removeItem(LS_KEYS.bibleVersionKey);
@@ -1702,297 +1757,6 @@ async function downloadBibleJson() {
   }
 }
 
-/* ============================================
-   TTS — Bíblia em áudio (compatível com Android WebView / APK)
-   ============================================ */
-const tts = {
-  supported: 'speechSynthesis' in window,
-  voices: [],
-  voice: null,
-  ready: false,
-  speaking: false,
-  abort: false,
-  chunks: [],
-  chunkIndex: 0,
-  rate: 1,
-  bridge: null,
-  bridgeType: null,
-  primed: false,
-  isWebView: false
-};
-
-function detectEnv() {
-  const ua = navigator.userAgent || '';
-  tts.isWebView = /; wv\)/i.test(ua) || (/Android/i.test(ua) && /Version\/[\d.]+ Chrome/i.test(ua));
-  const tryBridge = (obj, name, methods) => {
-    if (!obj) return false;
-    for (const m of methods) {
-      if (typeof obj[m] === 'function') {
-        tts.bridge = obj; tts.bridgeType = name + '.' + m;
-        return true;
-      }
-    }
-    return false;
-  };
-  tryBridge(window.Android, 'Android', ['speak', 'speakText', 'ttsSpeak', 'speakOut']);
-  if (!tts.bridge) tryBridge(window.AndroidBridge, 'AndroidBridge', ['speak', 'speakText']);
-  if (!tts.bridge) tryBridge(window.NativeBridge, 'NativeBridge', ['speak', 'speakText']);
-  if (!tts.bridge) tryBridge(window.JSInterface, 'JSInterface', ['speak', 'speakText']);
-  if (!tts.bridge) tryBridge(window.Native, 'Native', ['speak', 'speakText']);
-  if (!tts.bridge && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech) {
-    tts.bridge = window.Capacitor.Plugins.TextToSpeech; tts.bridgeType = 'Capacitor.TextToSpeech';
-  }
-  if (!tts.bridge && window.TTS && typeof window.TTS.speak === 'function') {
-    tts.bridge = window.TTS; tts.bridgeType = 'Cordova.TTS';
-  }
-}
-
-function loadVoicesWithPolling(maxWait) {
-  maxWait = maxWait || 4000;
-  return new Promise((resolve) => {
-    if (!tts.supported) { resolve([]); return; }
-    const existing = window.speechSynthesis.getVoices();
-    if (existing && existing.length) { resolve(existing); return; }
-    let settled = false;
-    const finish = (v) => { if (settled) return; settled = true; resolve(v || []); };
-    try {
-      window.speechSynthesis.onvoiceschanged = () => {
-        const v = window.speechSynthesis.getVoices();
-        if (v && v.length) finish(v);
-      };
-    } catch (e) {}
-    const start = Date.now();
-    const iv = setInterval(() => {
-      const v = window.speechSynthesis.getVoices();
-      if (v && v.length) { clearInterval(iv); finish(v); return; }
-      if (Date.now() - start >= maxWait) {
-        clearInterval(iv);
-        finish(window.speechSynthesis.getVoices() || []);
-      }
-    }, 150);
-  });
-}
-
-function pickBestVoice(voices) {
-  if (!voices || !voices.length) return null;
-  let best = null, bestScore = -Infinity;
-  for (const v of voices) {
-    const lang = String(v.lang || '').toLowerCase().replace('_', '-');
-    const name = String(v.name || '').toLowerCase();
-    let score = 0;
-    if (lang === 'pt-br') score += 100;
-    else if (lang.startsWith('pt')) score += 40;
-    else score -= 500;
-    if (v.localService) score += 15;
-    if (v.default) score += 5;
-    if (/neural|enhanced|premium|natural|wavenet|network/i.test(name)) score += 20;
-    if (/luciana|felipe|daniel|maria|google|microsoft|samsung/i.test(name)) score += 10;
-    if (score > bestScore) { bestScore = score; best = v; }
-  }
-  return bestScore > 0 ? best : null;
-}
-
-function primeTTS() {
-  if (tts.primed || !tts.supported) return;
-  tts.primed = true;
-  try {
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0; u.rate = 2; u.lang = 'pt-BR';
-    window.speechSynthesis.speak(u);
-    setTimeout(() => { try { window.speechSynthesis.cancel(); } catch (e) {} }, 120);
-  } catch (e) {}
-}
-
-function speakChunk(text, voice, rate) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const done = (r) => { if (settled) return; settled = true; resolve(r); };
-    let u;
-    try { u = new SpeechSynthesisUtterance(text); }
-    catch (e) { return done({ ok: false, error: 'exception' }); }
-    u.lang = voice ? voice.lang : 'pt-BR';
-    u.rate = rate;
-    u.pitch = 1;
-    u.volume = 1;
-    if (voice) u.voice = voice;
-    let started = false;
-    u.onstart = () => { started = true; };
-    u.onend = () => done({ ok: true });
-    u.onerror = (e) => done({ ok: false, error: (e && e.error) || 'unknown' });
-    setTimeout(() => {
-      if (!settled && !started) done({ ok: false, error: 'timeout' });
-    }, 6000);
-    try {
-      window.speechSynthesis.speak(u);
-      if (window.speechSynthesis.paused) { try { window.speechSynthesis.resume(); } catch (e) {} }
-    } catch (e) {
-      done({ ok: false, error: 'exception' });
-    }
-  });
-}
-
-function speakWithBridge(text) {
-  if (!tts.bridge) return false;
-  try {
-    const t = tts.bridgeType || '';
-    if (t === 'Capacitor.TextToSpeech') {
-      tts.bridge.speak({ text: text, lang: 'pt-BR', rate: tts.rate });
-    } else if (t === 'Cordova.TTS') {
-      tts.bridge.speak({ text: text, locale: 'pt-BR', rate: tts.rate });
-    } else {
-      tts.bridge[tts.bridgeType.split('.')[1]](text);
-    }
-    return true;
-  } catch (e) { return false; }
-}
-
-function stopBibleSpeech() {
-  tts.abort = true;
-  tts.speaking = false;
-  if (tts.bridge && typeof tts.bridge.stop === 'function') {
-    try { tts.bridge.stop(); } catch (e) {}
-  }
-  if (tts.supported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-  currentUtterance = null;
-  const btn = $('bibleAudioBtn');
-  if (btn) {
-    btn.classList.remove('playing');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="6 4 20 12 6 20"/></svg> Ouvir';
-  }
-}
-
-async function speakBibleChapter() {
-  const audioBtn = $('bibleAudioBtn');
-  if (!audioBtn) return;
-  if (tts.speaking) { stopBibleSpeech(); return; }
-
-  const book = $('bibleBookSelect').value;
-  const chap = parseInt($('bibleChapterSelect').value);
-  const verses = (state.bibleData && state.bibleData[book] && state.bibleData[book][chap]) || [];
-  if (!verses.length) { toast('Nenhum versículo para ler.', 'error'); return; }
-
-  tts.speaking = true;
-  tts.abort = false;
-  audioBtn.classList.add('playing');
-  audioBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Parar';
-
-  const rate = parseFloat($('bibleSpeedSelect').value) || 1;
-  tts.rate = rate;
-  primeTTS();
-
-  if (tts.bridge) {
-    const fullText = verses.join('. ');
-    if (speakWithBridge(fullText)) {
-      toast('Lendo via TTS nativo do APK.', 'success');
-      return;
-    }
-  }
-
-  if (!tts.supported) {
-    toast('Este WebView não suporta leitura em voz alta. Instale o Google TTS ou atualize o WebView.', 'error');
-    stopBibleSpeech();
-    return;
-  }
-
-  if (!tts.ready) {
-    toast('Preparando vozes...', 'info');
-    const voices = await loadVoicesWithPolling(4000);
-    tts.voices = voices;
-    if (voices.length) {
-      tts.ready = true;
-      tts.voice = pickBestVoice(voices);
-    }
-  } else if (!tts.voice) {
-    tts.voice = pickBestVoice(tts.voices);
-  }
-
-  if (!tts.voices.length) {
-    toast('Nenhuma voz instalada. Instale uma voz em português nas configurações do Android.', 'error');
-    stopBibleSpeech();
-    return;
-  }
-
-  if (!tts.voice) {
-    toast('Nenhuma voz em português. Instale "Português (Brasil)" em Configurações → Idiomas → TTS.', 'error');
-    stopBibleSpeech();
-    return;
-  }
-
-  tts.chunks = verses.slice();
-  tts.chunkIndex = 0;
-  tts.abort = false;
-
-  const speakNext = async () => {
-    if (tts.abort || !tts.speaking) return;
-    if (tts.chunkIndex >= tts.chunks.length) { stopBibleSpeech(); return; }
-    let verse = tts.chunks[tts.chunkIndex];
-    if (!/[.!?…]$/.test(verse)) verse += '.';
-    let result = await speakChunk(verse, tts.voice, tts.rate);
-    if (tts.abort) return;
-    if (!result.ok && (result.error === 'voice-unavailable' || result.error === 'language-unavailable' || result.error === 'synthesis-failed')) {
-      result = await speakChunk(verse, null, tts.rate);
-    }
-    if (!result.ok) {
-      if (result.error === 'not-allowed') {
-        toast('Áudio bloqueado. Toque no botão "Testar" primeiro.', 'error');
-      } else if (result.error === 'timeout') {
-        toast('O motor de voz do Android não respondeu. Reinstale o Google TTS.', 'error');
-      } else {
-        toast('Falha no áudio: ' + result.error, 'error');
-      }
-      stopBibleSpeech();
-      return;
-    }
-    tts.chunkIndex++;
-    setTimeout(speakNext, 80);
-  };
-
-  speakNext();
-}
-
-async function testBibleVoice() {
-  if (tts.bridge) {
-    if (speakWithBridge('Olá! O TTS nativo do APK está funcionando.')) {
-      toast('Testando TTS nativo: ' + tts.bridgeType, 'success');
-      return;
-    }
-  }
-  if (!tts.supported) {
-    toast('Web Speech API indisponível neste WebView.', 'error');
-    return;
-  }
-  primeTTS();
-  const voices = await loadVoicesWithPolling(3000);
-  tts.voices = voices;
-  tts.ready = voices.length > 0;
-  if (!voices.length) {
-    toast('Nenhuma voz instalada. Instale uma voz em português nas configurações do sistema.', 'error');
-    return;
-  }
-  const v = pickBestVoice(voices);
-  if (!v) {
-    toast('Vozes encontradas: ' + voices.length + ', mas nenhuma em português.', 'error');
-    return;
-  }
-  tts.voice = v;
-  const r = await speakChunk('Olá! A voz em português está funcionando.', v, 1);
-  if (r.ok) toast('Testando voz: ' + v.name, 'success');
-  else toast('Voz "' + v.name + '" falhou: ' + r.error + '. Reinstale o Google TTS.', 'error');
-}
-
-function initTTS() {
-  detectEnv();
-  if (tts.supported) {
-    loadVoicesWithPolling(3000).then(v => {
-      tts.voices = v;
-      tts.ready = v.length > 0;
-      tts.voice = pickBestVoice(v);
-    });
-  }
-  document.addEventListener('touchstart', primeTTS, { once: true, passive: true });
-  document.addEventListener('click', primeTTS, { once: true });
-}
-
 function initBibleReader() {
   if (state.bibleInited || !state.bibleData) return;
   state.bibleInited = true;
@@ -2000,11 +1764,17 @@ function initBibleReader() {
   const bookSel = $('bibleBookSelect');
   const chapSel = $('bibleChapterSelect');
   const textDiv = $('bibleText');
-  const audioBtn = $('bibleAudioBtn');
-  const testBtn = $('bibleTestBtn');
-  const speedSel = $('bibleSpeedSelect');
   const prevBtn = $('biblePrevBtn');
   const nextBtn = $('bibleNextBtn');
+  const searchForm = $('bibleSearchForm');
+  const searchInput = $('bibleSearchInput');
+  const searchResults = $('bibleSearchResults');
+  const speakBtn = $('bibleSpeakBtn');
+  const pauseBtn = $('biblePauseBtn');
+  const stopBtn = $('bibleStopBtn');
+  const audioStatus = $('bibleAudioStatus');
+  let bibleSpeechRun = 0;
+  let bibleSpeechVerses = [];
 
   if (!bookSel || !chapSel) return;
   bookSel.innerHTML = '';
@@ -2019,6 +1789,93 @@ function initBibleReader() {
     bookSel.appendChild(opt);
   });
 
+  function clearAudioHighlight() {
+    textDiv.querySelectorAll('.verse.audio-reading').forEach(verse => verse.classList.remove('audio-reading'));
+  }
+
+  function stopBibleAudio(showStopped) {
+    bibleSpeechRun++;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    bibleSpeechVerses = [];
+    clearAudioHighlight();
+    if (pauseBtn) { pauseBtn.disabled = true; pauseBtn.textContent = 'Pausar'; }
+    if (stopBtn) stopBtn.disabled = true;
+    if (audioStatus && showStopped) audioStatus.textContent = 'Leitura parada.';
+  }
+
+  function speakBibleVerse(index, run) {
+    if (run !== bibleSpeechRun) return;
+    if (index >= bibleSpeechVerses.length) {
+      clearAudioHighlight();
+      if (pauseBtn) { pauseBtn.disabled = true; pauseBtn.textContent = 'Pausar'; }
+      if (stopBtn) stopBtn.disabled = true;
+      if (audioStatus) audioStatus.textContent = 'Leitura concluída.';
+      return;
+    }
+    const synth = window.speechSynthesis;
+    const voices = synth.getVoices();
+    const voice = voices.find(item => /^pt-BR$/i.test(item.lang)) || voices.find(item => /^pt\b/i.test(item.lang));
+    const utterance = new SpeechSynthesisUtterance('Versículo ' + (index + 1) + '. ' + bibleSpeechVerses[index]);
+    utterance.lang = voice ? voice.lang : 'pt-BR';
+    utterance.rate = 0.95;
+    if (voice) utterance.voice = voice;
+    utterance.onstart = () => {
+      if (run !== bibleSpeechRun) return;
+      clearAudioHighlight();
+      const currentVerse = textDiv.querySelector('[data-verse="' + (index + 1) + '"]');
+      if (currentVerse) {
+        currentVerse.classList.add('audio-reading');
+        currentVerse.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (audioStatus) audioStatus.textContent = 'Lendo versículo ' + (index + 1) + ' de ' + bibleSpeechVerses.length + '…';
+    };
+    utterance.onend = () => {
+      if (run === bibleSpeechRun) setTimeout(() => speakBibleVerse(index + 1, run), 80);
+    };
+    utterance.onerror = event => {
+      if (run !== bibleSpeechRun || event.error === 'interrupted' || event.error === 'canceled') return;
+      clearAudioHighlight();
+      if (pauseBtn) pauseBtn.disabled = true;
+      if (stopBtn) stopBtn.disabled = true;
+      if (audioStatus) audioStatus.textContent = 'Não foi possível iniciar a voz neste navegador.';
+    };
+    synth.speak(utterance);
+  }
+
+  function startBibleAudio() {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      if (audioStatus) audioStatus.textContent = 'A leitura em voz alta não está disponível neste navegador. Abra o projeto no Chrome.';
+      return;
+    }
+    const verses = (state.bibleData[bookSel.value] && state.bibleData[bookSel.value][parseInt(chapSel.value, 10)]) || [];
+    if (!verses.length) {
+      if (audioStatus) audioStatus.textContent = 'Selecione um capítulo com versículos para ouvir.';
+      return;
+    }
+    bibleSpeechRun++;
+    const run = bibleSpeechRun;
+    window.speechSynthesis.cancel();
+    clearAudioHighlight();
+    bibleSpeechVerses = verses.slice();
+    if (pauseBtn) { pauseBtn.disabled = false; pauseBtn.textContent = 'Pausar'; }
+    if (stopBtn) stopBtn.disabled = false;
+    if (audioStatus) audioStatus.textContent = 'Preparando a voz em português…';
+    speakBibleVerse(0, run);
+  }
+
+  function toggleBibleAudioPause() {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    if (synth.paused) {
+      synth.resume();
+      pauseBtn.textContent = 'Pausar';
+      if (audioStatus) audioStatus.textContent = 'Leitura retomada.';
+    } else {
+      synth.pause();
+      pauseBtn.textContent = 'Continuar';
+      if (audioStatus) audioStatus.textContent = 'Leitura pausada.';
+    }
+  }
   function updateChapters() {
     const book = bookSel.value;
     chapSel.innerHTML = '';
@@ -2036,8 +1893,7 @@ function initBibleReader() {
     renderChapter();
   }
 
-  function renderChapter() {
-    stopBibleSpeech();
+  function renderChapter(highlightVerse) {
     const book = bookSel.value;
     const chap = parseInt(chapSel.value);
     const verses = (state.bibleData[book] && state.bibleData[book][chap]) || null;
@@ -2049,13 +1905,99 @@ function initBibleReader() {
     verses.forEach((t, i) => {
       const span = document.createElement('span');
       span.className = 'verse';
+      span.dataset.verse = String(i + 1);
+      if (Number(highlightVerse) === i + 1) span.classList.add('search-highlight');
       span.innerHTML = '<span class="verse-num">' + (i + 1) + '</span><span class="verse-text">' + esc(t) + '</span>';
       textDiv.appendChild(span);
     });
     textDiv.scrollTop = 0;
+    if (highlightVerse) {
+      const target = textDiv.querySelector('[data-verse="' + Number(highlightVerse) + '"]');
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 0);
+    }
+  }
+
+  function normalizeBibleSearch(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function addBibleSearchResult(book, chapter, verse, text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bible-search-result';
+    button.dataset.searchBook = book;
+    button.dataset.searchChapter = String(chapter);
+    button.dataset.searchVerse = String(verse || '');
+    const reference = document.createElement('strong');
+    reference.textContent = book + ' ' + chapter + (verse ? ':' + verse : '');
+    const snippet = document.createElement('span');
+    snippet.textContent = text;
+    button.append(reference, snippet);
+    searchResults.appendChild(button);
+  }
+
+  function searchBible(rawQuery) {
+    const query = String(rawQuery || '').trim();
+    searchResults.innerHTML = '';
+    if (!query) return;
+    const books = Object.keys(state.bibleData || {});
+    const matches = [];
+    const reference = query.replace(/\.(?=\d)/g, ':').match(/^(.+?)\s+(\d+)(?::\s*(\d+))?$/);
+    if (reference) {
+      const requestedBook = normalizeBibleSearch(reference[1]);
+      const book = books.find(name => normalizeBibleSearch(name) === requestedBook);
+      if (!book) {
+        const status = document.createElement('div');
+        status.className = 'bible-search-status';
+        status.textContent = 'Livro não encontrado. Confira o nome da referência.';
+        searchResults.appendChild(status);
+        return;
+      }
+      const chapter = Number(reference[2]);
+      const verses = state.bibleData[book] && state.bibleData[book][chapter];
+      if (verses && verses.length) {
+        if (reference[3]) {
+          const verse = Number(reference[3]);
+          if (verses[verse - 1]) matches.push({ book, chapter, verse, text: verses[verse - 1] });
+        } else {
+          verses.forEach((text, index) => matches.push({ book, chapter, verse: index + 1, text }));
+        }
+      }
+    } else {
+      const exactBook = books.find(name => normalizeBibleSearch(name) === normalizeBibleSearch(query));
+      if (exactBook) {
+        Object.keys(state.bibleData[exactBook]).map(Number).sort((a, b) => a - b).forEach(chapter => {
+          const text = state.bibleData[exactBook][chapter][0] || '';
+          matches.push({ book: exactBook, chapter, verse: 1, text });
+        });
+      } else {
+        const needle = normalizeBibleSearch(query);
+        books.forEach(book => {
+          Object.keys(state.bibleData[book]).map(Number).sort((a, b) => a - b).forEach(chapter => {
+            (state.bibleData[book][chapter] || []).forEach((text, index) => {
+              if (normalizeBibleSearch(text).includes(needle)) matches.push({ book, chapter, verse: index + 1, text });
+            });
+          });
+        });
+      }
+    }
+    if (!matches.length) {
+      const status = document.createElement('div');
+      status.className = 'bible-search-status';
+      status.textContent = reference ? 'Referência não encontrada.' : 'Nenhum resultado encontrado.';
+      searchResults.appendChild(status);
+      return;
+    }
+    const limit = 80;
+    const status = document.createElement('div');
+    status.className = 'bible-search-status';
+    status.textContent = matches.length > limit ? matches.length + ' resultados. Exibindo os primeiros ' + limit + '.' : matches.length + ' resultado(s).';
+    searchResults.appendChild(status);
+    matches.slice(0, limit).forEach(match => addBibleSearchResult(match.book, match.chapter, match.verse, match.text));
   }
 
   function goNext() {
+    stopBibleAudio(true);
     const book = bookSel.value;
     const chapters = Object.keys(state.bibleData[book] || {}).map(Number).sort((a,b) => a-b);
     const cur = parseInt(chapSel.value);
@@ -2073,6 +2015,7 @@ function initBibleReader() {
   }
 
   function goPrev() {
+    stopBibleAudio(true);
     const book = bookSel.value;
     const chapters = Object.keys(state.bibleData[book] || {}).map(Number).sort((a,b) => a-b);
     const cur = parseInt(chapSel.value);
@@ -2094,12 +2037,23 @@ function initBibleReader() {
     }
   }
 
-  bookSel.onchange = updateChapters;
-  chapSel.onchange = renderChapter;
+  bookSel.onchange = () => { stopBibleAudio(true); updateChapters(); };
+  chapSel.onchange = () => { stopBibleAudio(true); renderChapter(); };
+  if (speakBtn) speakBtn.addEventListener('click', startBibleAudio);
+  if (pauseBtn) pauseBtn.addEventListener('click', toggleBibleAudioPause);
+  if (stopBtn) stopBtn.addEventListener('click', () => stopBibleAudio(true));
+  if (searchForm) searchForm.addEventListener('submit', (event) => { event.preventDefault(); searchBible(searchInput.value); });
+  if (searchResults) searchResults.addEventListener('click', (event) => {
+    const result = event.target.closest('[data-search-book]');
+    if (!result) return;
+    stopBibleAudio(true);
+    bookSel.value = result.dataset.searchBook;
+    updateChapters();
+    chapSel.value = result.dataset.searchChapter;
+    renderChapter(result.dataset.searchVerse);
+  });
   if (prevBtn) prevBtn.onclick = goPrev;
   if (nextBtn) nextBtn.onclick = goNext;
-  if (audioBtn) audioBtn.onclick = speakBibleChapter;
-  if (testBtn) testBtn.onclick = testBibleVoice;
 
   updateChapters();
 }
@@ -2277,13 +2231,18 @@ document.querySelectorAll('.bible-version-option').forEach(opt => {
   });
 });
 
+setupMediaSession();
 loadProfile();
 updateStats();
 renderAll();
 renderPlayer();
 updateVolumeUI();
-initTTS();
 loadBibleFromStorage();
 </script>
 </body>
 </html>
+
+
+
+
+

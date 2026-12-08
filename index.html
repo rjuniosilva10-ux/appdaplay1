@@ -759,6 +759,12 @@ html[data-theme="light"] .sidebar .brand-icon{background:transparent;box-shadow:
 .profile-initial-mark.is-playing .profile-wave i:nth-child(3){animation:profileWave .7s ease-in-out -.32s infinite}
 .song-cover.is-playing,.np-cover.is-playing{animation:profileCoverGlow 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.profile-initial-mark.is-playing,.profile-initial-mark.is-playing:before,.profile-initial-mark.is-playing:after,.profile-initial-mark.is-playing .profile-wave i,.song-cover.is-playing,.np-cover.is-playing{animation:none!important}.profile-initial-mark.is-playing .profile-wave i{height:5px}}
+/* Aviso discreto de novos pedidos, disponível só para o administrador */
+#adminRequestBell{position:relative;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);display:grid;place-items:center;transition:all .2s var(--ease);flex-shrink:0}
+#adminRequestBell:hover{color:var(--text);background:var(--surface-2);border-color:var(--border-2);transform:translateY(-1px)}
+#adminRequestBell svg{width:18px;height:18px}
+#adminRequestBell[hidden],#adminRequestBadge[hidden]{display:none!important}
+#adminRequestBadge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:linear-gradient(135deg,#ee684d,#f2b84f);color:#302237;font:700 10px/18px Inter,Arial,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.24)}
 /* Camada independente de autorização do Daplay */
 #accessGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 15%,rgba(238,104,77,.18),transparent 35%),radial-gradient(ellipse at 85% 85%,rgba(154,105,177,.2),transparent 38%),#17121d;color:#fff7ed;font-family:Inter,Arial,sans-serif}
 #accessGate[hidden]{display:none}#accessGate [hidden]{display:none!important}
@@ -887,6 +893,10 @@ html[data-theme="dark"] .notes-hero{border-color:rgba(255,230,205,.1);background
         <span id="pageSub">Sua música. Sua vibe.</span>
       </div>
       <div class="topbar-actions">
+        <button id="adminRequestBell" type="button" title="Pedidos de autorização" aria-label="Pedidos de autorização" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span id="adminRequestBadge" hidden>0</span>
+        </button>
         <button class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
@@ -2951,6 +2961,69 @@ if (!configReady) {
     const { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } = authSdk;
     const { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc } = dbSdk;
     let stopLicenseWatch = null;
+    let stopAdminRequestWatch = null;
+    let isAdminSession = false;
+    let adminSnapshotInitialized = false;
+    let latestAdminSnapshot = null;
+    let knownPendingRequestIds = new Set();
+    const adminRequestBell = document.getElementById('adminRequestBell');
+    const adminRequestBadge = document.getElementById('adminRequestBadge');
+
+    function renderAdminRequests(snapshot) {
+      requestList.replaceChildren();
+      if (snapshot.empty) {
+        const empty = document.createElement('div'); empty.className = 'access-empty'; empty.textContent = 'Ainda não há pedidos de acesso.'; requestList.append(empty);
+        say('Painel do administrador. Ainda não há pedidos de acesso.');
+        return;
+      }
+      snapshot.docs.slice().sort((a,b) => String(a.data().email || '').localeCompare(String(b.data().email || ''), 'pt-BR')).forEach(requestDoc => {
+        const info = requestDoc.data();
+        const card = document.createElement('article'); card.className = 'access-request';
+        const email = document.createElement('div'); email.className = 'access-request-email'; email.textContent = info.email || 'E-mail não informado';
+        const uid = document.createElement('div'); uid.className = 'access-request-uid'; uid.textContent = requestDoc.id;
+        const state = document.createElement('div'); state.className = 'access-request-state'; state.textContent = ({pending:'Aguardando autorização',approved:'Autorizado',rejected:'Recusado',revoked:'Acesso revogado'})[info.status] || 'Pedido recebido';
+        card.append(email, uid, state);
+        const actions = document.createElement('div'); actions.className = 'access-request-actions';
+        if (info.status !== 'approved') {
+          const allow = document.createElement('button'); allow.type = 'button'; allow.textContent = 'Autorizar'; allow.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', true)); actions.append(allow);
+        } else {
+          const revoke = document.createElement('button'); revoke.type = 'button'; revoke.textContent = 'Revogar acesso'; revoke.className = 'deny'; revoke.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', false)); actions.append(revoke);
+        }
+        if (info.status === 'pending') {
+          const deny = document.createElement('button'); deny.type = 'button'; deny.textContent = 'Recusar'; deny.className = 'deny'; deny.addEventListener('click', () => rejectRequest(requestDoc.id)); actions.append(deny);
+        }
+        card.append(actions); requestList.append(card);
+      });
+      say('Painel do administrador. Só sua conta pode alterar essas autorizações.');
+    }
+
+    function startAdminRequestWatch() {
+      if (stopAdminRequestWatch) stopAdminRequestWatch();
+      knownPendingRequestIds = new Set();
+      adminSnapshotInitialized = false;
+      latestAdminSnapshot = null;
+      stopAdminRequestWatch = onSnapshot(collection(db, 'accessRequests'), snapshot => {
+        if (!isAdminSession) return;
+        latestAdminSnapshot = snapshot;
+        const pending = snapshot.docs.filter(requestDoc => requestDoc.data().status === 'pending');
+        const pendingIds = new Set(pending.map(requestDoc => requestDoc.id));
+        const newlyPending = pending.filter(requestDoc => !knownPendingRequestIds.has(requestDoc.id));
+        adminRequestBadge.textContent = pending.length > 99 ? '99+' : String(pending.length);
+        adminRequestBadge.hidden = pending.length === 0;
+        adminRequestBell.hidden = false;
+        adminRequestBell.setAttribute('aria-label', pending.length ? pending.length + ' pedidos de autorização pendentes' : 'Pedidos de autorização; nenhum pendente');
+        adminRequestBell.title = pending.length ? pending.length + ' pedido(s) pendente(s)' : 'Pedidos de autorização';
+        if (adminSnapshotInitialized && newlyPending.length && typeof window.toast === 'function') {
+          window.toast(newlyPending.length === 1 ? 'Novo pedido de autorização.' : newlyPending.length + ' novos pedidos de autorização.', 'info');
+        }
+        knownPendingRequestIds = pendingIds;
+        adminSnapshotInitialized = true;
+        if (!gate.hidden && !adminPanel.hidden) renderAdminRequests(snapshot);
+      }, error => {
+        console.error('Atualização em tempo real dos pedidos:', error);
+        if (!gate.hidden) say('Atualização em tempo real indisponível. Use “Atualizar” para conferir os pedidos.');
+      });
+    }
 
     async function loadAdminRequests() {
       requestList.replaceChildren();
@@ -2960,31 +3033,13 @@ if (!configReady) {
       requestList.append(loading);
       try {
         const snapshot = await getDocs(collection(db, 'accessRequests'));
-        requestList.replaceChildren();
-        if (snapshot.empty) {
-          const empty = document.createElement('div'); empty.className = 'access-empty'; empty.textContent = 'Ainda não há pedidos de acesso.'; requestList.append(empty);
-          say('Painel do administrador. Ainda não há pedidos de acesso.');
-          return;
-        }
-        snapshot.docs.sort((a,b) => String(a.data().email || '').localeCompare(String(b.data().email || ''), 'pt-BR')).forEach(requestDoc => {
-          const info = requestDoc.data();
-          const card = document.createElement('article'); card.className = 'access-request';
-          const email = document.createElement('div'); email.className = 'access-request-email'; email.textContent = info.email || 'E-mail não informado';
-          const uid = document.createElement('div'); uid.className = 'access-request-uid'; uid.textContent = requestDoc.id;
-          const state = document.createElement('div'); state.className = 'access-request-state'; state.textContent = ({pending:'Aguardando autorização',approved:'Autorizado',rejected:'Recusado',revoked:'Acesso revogado'})[info.status] || 'Pedido recebido';
-          card.append(email, uid, state);
-          const actions = document.createElement('div'); actions.className = 'access-request-actions';
-          if (info.status !== 'approved') {
-            const allow = document.createElement('button'); allow.type = 'button'; allow.textContent = 'Autorizar'; allow.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', true)); actions.append(allow);
-          } else {
-            const revoke = document.createElement('button'); revoke.type = 'button'; revoke.textContent = 'Revogar acesso'; revoke.className = 'deny'; revoke.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', false)); actions.append(revoke);
-          }
-          if (info.status === 'pending') {
-            const deny = document.createElement('button'); deny.type = 'button'; deny.textContent = 'Recusar'; deny.className = 'deny'; deny.addEventListener('click', () => rejectRequest(requestDoc.id)); actions.append(deny);
-          }
-          card.append(actions); requestList.append(card);
-        });
-        say('Painel do administrador. Só sua conta pode alterar essas autorizações.');
+        latestAdminSnapshot = snapshot;
+        const pendingCount = snapshot.docs.filter(requestDoc => requestDoc.data().status === 'pending').length;
+        adminRequestBadge.textContent = pendingCount > 99 ? '99+' : String(pendingCount);
+        adminRequestBadge.hidden = pendingCount === 0;
+        adminRequestBell.hidden = !isAdminSession;
+        adminRequestBell.setAttribute('aria-label', pendingCount ? pendingCount + ' pedidos de autorização pendentes' : 'Pedidos de autorização; nenhum pendente');
+        renderAdminRequests(snapshot);
       } catch (error) {
         console.error('Lista de pedidos:', error);
         requestList.replaceChildren();
@@ -3018,14 +3073,21 @@ if (!configReady) {
 
     async function checkAccess(user) {
       if (stopLicenseWatch) { stopLicenseWatch(); stopLicenseWatch = null; }
+      if (stopAdminRequestWatch) { stopAdminRequestWatch(); stopAdminRequestWatch = null; }
+      isAdminSession = false;
+      adminRequestBell.hidden = true;
+      adminRequestBadge.hidden = true;
       uidBox.hidden = true;
       logoutButton.hidden = !user;
       if (!user) { gate.hidden = false; form.hidden = false; adminPanel.hidden = true; say('Entre ou crie uma conta para solicitar autorização.'); return; }
       gate.hidden = false;
       if (ADMIN_UID && user.uid === ADMIN_UID) {
         form.hidden = true; adminPanel.hidden = false;
+        isAdminSession = true;
         say('Painel do administrador. Carregando pedidos…');
-        await loadAdminRequests();
+        requestList.replaceChildren();
+        const loading = document.createElement('div'); loading.className = 'access-empty'; loading.textContent = 'Carregando solicitações…'; requestList.append(loading);
+        startAdminRequestWatch();
         return;
       }
       form.hidden = false; adminPanel.hidden = true;
@@ -3082,6 +3144,14 @@ if (!configReady) {
       say('Conta desconectada. Entre com outra conta ou solicite autorização.');
     });
     refreshButton.addEventListener('click', loadAdminRequests);
+    adminRequestBell.addEventListener('click', () => {
+      if (!isAdminSession) return;
+      form.hidden = true;
+      adminPanel.hidden = false;
+      gate.hidden = false;
+      if (latestAdminSnapshot) renderAdminRequests(latestAdminSnapshot);
+      else loadAdminRequests();
+    });
     continueButton.addEventListener('click', () => { gate.hidden = true; });
   } catch (error) {
     console.error('Inicialização da autorização:', error);
@@ -3110,3 +3180,4 @@ if (!configReady) {
 
 
 
+l

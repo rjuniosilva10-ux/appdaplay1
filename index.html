@@ -787,6 +787,26 @@ html[data-theme="light"] .player .icon-btn{color:#594c5d}
 .daplay-mark-bar-two{animation-delay:-.26s}.daplay-mark-bar-three{animation-delay:-.49s}
 html[data-theme="dark"] .sidebar .brand-icon{background:transparent;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.daplay-mark-motion,.daplay-mark-bar{animation:none!important;filter:none!important;transform:none!important}}
+.notes-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding:25px 29px;margin:0 0 18px;border:1px solid rgba(124,83,105,.13);border-radius:24px;background:radial-gradient(circle at 88% 8%,rgba(242,184,79,.24),transparent 29%),linear-gradient(115deg,#fff8ed,#f5e9ed 64%,#f0e8f4);box-shadow:0 16px 40px -26px rgba(72,39,62,.28)}
+.notes-hero:after{content:"✦";position:absolute;z-index:-1;right:13%;top:-31px;color:rgba(164,105,137,.1);font-size:150px;line-height:1;transform:rotate(12deg)}
+.notes-hero-mark{display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:linear-gradient(140deg,#ee795e,#f2bd67);color:#432e42;box-shadow:0 10px 26px rgba(224,129,91,.2)}.notes-hero-mark svg{width:27px;height:27px}
+.notes-hero-copy{min-width:0}.notes-eyebrow,.notes-section-kicker{display:block;color:#8f625f;font-size:9px;font-weight:800;letter-spacing:.19em}.notes-hero-copy h2{margin:6px 0 5px;color:#35253a;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(23px,3vw,31px);line-height:1.12;letter-spacing:-.045em}.notes-hero-copy p{margin:0;color:#695a68;font-size:13px;line-height:1.5}.notes-total{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(75,49,68,.1);border-radius:15px;background:rgba(255,252,247,.68);color:#5c4c5b}.notes-total strong{font-family:'Space Grotesk',sans-serif;font-size:27px;color:#553b57}.notes-total span{font-size:10px;line-height:1.3}
+.notes-layout{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.22fr);align-items:start;gap:16px}.notes-editor-card,.notes-library-card{padding:22px}.notes-editor-head,.notes-library-head{align-items:flex-start;margin-bottom:18px}.notes-editor-head h2,.notes-library-head h2{margin:5px 0 4px}.notes-editor-head p,.notes-library-head p{margin:0}.notes-editor-spark,.notes-book-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:rgba(242,184,79,.17);color:#bb7849;font-size:22px;flex:none}.notes-book-icon{background:rgba(154,105,177,.12);color:#885994}
+.notes-form{display:grid;gap:9px}.notes-label{display:block;color:var(--text-2);font-size:11px;font-weight:700}.notes-title-input,.notes-body-input{width:100%;border:1px solid var(--border-2);border-radius:12px;background:var(--bg-2);color:var(--text);font:inherit;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s}.notes-title-input{height:44px;padding:0 12px;font-weight:700}.notes-body-input{min-height:148px;padding:12px;resize:vertical;line-height:1.65}.notes-title-input:focus,.notes-body-input:focus{border-color:#c78f68;box-shadow:0 0 0 3px rgba(220,153,106,.13)}.notes-title-input::placeholder,.notes-body-input::placeholder{color:var(--text-3)}
+.notes-color-block{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}.notes-color-hint{display:block;margin-top:4px;color:var(--text-3);font-size:9px;line-height:1.4}.note-palette{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.note-swatch{display:grid;place-items:center;width:29px;height:29px;padding:3px;border:1px solid transparent;border-radius:50%;background:transparent;cursor:pointer;transition:transform .16s,border-color .16s}.note-swatch span{display:block;width:21px;height:21px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(54,39,48,.12)}.note-swatch[data-note-color="honey"]{--swatch:#f1c76f}.note-swatch[data-note-color="coral"]{--swatch:#ee9275}.note-swatch[data-note-color="rose"]{--swatch:#df91ad}.note-swatch[data-note-color="lilac"]{--swatch:#b59ade}.note-swatch[data-note-color="mint"]{--swatch:#82c6a9}.note-swatch[data-note-color="sky"]{--swatch:#88b5dc}.note-swatch:hover{transform:scale(1.09)}.note-swatch.selected{border-color:var(--text-2);box-shadow:0 0 0 2px var(--surface)}.notes-form-actions{display:flex;align-items:center;gap:9px;margin-top:5px}.notes-form-actions .btn{min-height:42px}.notes-form-actions .btn svg{width:16px;height:16px}.notes-cancel-btn{border:1px solid var(--border-2);background:transparent;color:var(--text-2)}.notes-cancel-btn[hidden]{display:none}
+.notes-search{height:43px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--border-2);border-radius:12px;background:var(--bg-2);color:var(--text-3)}.notes-search:focus-within{border-color:#bd8eaa;box-shadow:0 0 0 3px rgba(154,105,177,.1)}.notes-search svg{width:17px;height:17px;flex:none}.notes-search input{width:100%;height:100%;border:0!important;outline:0;background:transparent!important;color:var(--text)!important;font:inherit;font-size:12px}.notes-search input::placeholder{color:var(--text-3);opacity:1}.notes-list-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 2px 11px;color:var(--text-3);font-size:10px}.notes-sort-label{padding:5px 8px;border-radius:99px;background:var(--surface-2);color:var(--text-2);font-weight:700}
+.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.note-card{--note-accent:#f1c76f;position:relative;display:flex;flex-direction:column;min-height:190px;padding:15px 15px 12px;overflow:hidden;border:1px solid var(--border);border-left:3px solid var(--note-accent);border-radius:15px;background:var(--surface);background:linear-gradient(145deg,color-mix(in srgb,var(--note-accent) 18%,var(--surface)),var(--surface) 78%);box-shadow:0 8px 22px -18px rgba(48,34,53,.28);transition:transform .18s,box-shadow .18s}.note-card:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(48,34,53,.32)}.note-card[data-note-color="honey"]{--note-accent:#d99b38}.note-card[data-note-color="coral"]{--note-accent:#d96c50}.note-card[data-note-color="rose"]{--note-accent:#c56486}.note-card[data-note-color="lilac"]{--note-accent:#8864b0}.note-card[data-note-color="mint"]{--note-accent:#47896d}.note-card[data-note-color="sky"]{--note-accent:#4e82ae}.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.note-card-date{color:var(--text-2);font-size:9px;font-weight:600;line-height:1.4}.note-color-dot{width:9px;height:9px;border-radius:50%;background:var(--note-accent);box-shadow:0 0 0 3px rgba(54,39,48,.1);flex:none}.note-card-title{margin:0 0 8px;color:var(--text);font-family:'Space Grotesk',Inter,sans-serif;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.note-card-body{display:-webkit-box;overflow:hidden;margin:0;color:var(--text-2);font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:5;flex:1}.note-card-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:13px;padding-top:9px;border-top:1px solid var(--border)}.note-action{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-2);font:inherit;font-size:10px;font-weight:700;cursor:pointer;transition:background .16s,color .16s}.note-action svg{width:13px;height:13px}.note-action:hover{background:var(--surface-2);color:var(--text)}.note-action.delete:hover{border-color:rgba(217,92,78,.35);background:rgba(217,92,78,.1);color:#b7463e}.notes-empty{grid-column:1/-1;display:grid;justify-items:center;gap:7px;padding:34px 16px;border:1px dashed var(--border-2);border-radius:15px;color:var(--text-3);text-align:center}.notes-empty-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--surface-2);color:#a6738d;font-size:21px}.notes-empty strong{color:var(--text-2);font-size:13px}.notes-empty span{font-size:10px;line-height:1.5}
+html[data-theme="dark"] .notes-hero{border-color:rgba(255,230,205,.1);background:radial-gradient(circle at 88% 8%,rgba(242,184,79,.12),transparent 29%),linear-gradient(115deg,#34263a,#2d2437 64%,#30263a);box-shadow:0 16px 40px -26px rgba(0,0,0,.55)}html[data-theme="dark"] .notes-hero-copy h2{color:#fff4e9}html[data-theme="dark"] .notes-hero-copy p,html[data-theme="dark"] .notes-total{color:#d3c2ce}html[data-theme="dark"] .notes-total{border-color:rgba(255,255,255,.11);background:rgba(255,255,255,.06)}html[data-theme="dark"] .notes-total strong{color:#ffd18b}html[data-theme="dark"] .notes-eyebrow,html[data-theme="dark"] .notes-section-kicker{color:#ffd18b}html[data-theme="dark"] .note-card{background:#211b29;background:linear-gradient(145deg,color-mix(in srgb,var(--note-accent) 17%,#292230),#211b29 82%)}html[data-theme="dark"] .note-color-dot{box-shadow:0 0 0 3px rgba(255,255,255,.1)}html[data-theme="dark"] .note-card-title{color:#fff4e9}html[data-theme="dark"] .note-action:hover{color:#fff4e9}
+@media(max-width:900px){.notes-layout{grid-template-columns:1fr}.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.notes-hero{grid-template-columns:auto minmax(0,1fr);gap:13px;padding:18px;border-radius:19px}.notes-hero-mark{width:47px;height:47px;border-radius:15px}.notes-hero-copy h2{font-size:23px}.notes-hero-copy p{font-size:11px}.notes-total{grid-column:1/-1;justify-self:start;padding:7px 11px}.notes-total strong{font-size:21px}.notes-editor-card,.notes-library-card{padding:16px}.notes-grid{grid-template-columns:1fr}.note-card{min-height:160px}.notes-color-block{align-items:flex-start;flex-direction:column}.note-palette{gap:8px}.notes-form-actions{flex-wrap:wrap}.notes-form-actions .btn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.note-card,.note-swatch,.notes-title-input,.notes-body-input{transition:none!important}}
+.notes-attachment-box{display:grid;gap:9px;margin-top:3px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}.notes-attachment-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.notes-attach-btn{min-height:34px;padding:7px 10px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);font-size:10px;white-space:nowrap}.notes-attach-btn svg{width:14px;height:14px}.notes-attach-btn:hover{border-color:#bd8eaa;color:var(--text)}.note-attachment-list{display:grid;gap:6px}.note-attachment-list:empty{display:none}.note-attachment-item{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}.note-attachment-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:rgba(154,105,177,.12);color:#885994;flex:none}.note-attachment-icon svg{width:15px;height:15px}.note-attachment-name{min-width:0;overflow:hidden;color:var(--text-2);font-size:10px;text-overflow:ellipsis;white-space:nowrap;flex:1}.note-attachment-size{color:var(--text-3);font-size:9px;white-space:nowrap}.note-attachment-remove{display:grid;place-items:center;width:27px;height:27px;border:0;border-radius:7px;background:transparent;color:var(--text-3);cursor:pointer;flex:none}.note-attachment-remove:hover{background:rgba(217,92,78,.1);color:#b7463e}.note-attachment-remove svg{width:14px;height:14px}
+.note-file-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.note-file-thumb{display:grid;place-items:center;width:52px;height:52px;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text-3)}.note-file-thumb img{width:100%;height:100%;object-fit:cover}.note-files{margin-top:9px}.note-files summary{width:max-content;max-width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-2);font-size:9px;font-weight:700;cursor:pointer}.note-file-links{display:grid;gap:5px;margin-top:7px}.note-file-link{display:flex;align-items:center;gap:7px;width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-2);font:inherit;font-size:9px;text-align:left;cursor:pointer}.note-file-link:hover{background:var(--surface-2);color:var(--text)}.note-file-link svg{width:13px;height:13px;flex:none}.note-file-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.note-file-link small{color:var(--text-3);font-size:8px;white-space:nowrap}
+@media(max-width:560px){.notes-attachment-top{align-items:flex-start;flex-direction:column}}
+.notes-attach-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.notes-gallery-btn{border-color:rgba(154,105,177,.3);background:linear-gradient(135deg,rgba(154,105,177,.12),rgba(242,184,79,.12));color:#765083}.notes-gallery-btn:hover{border-color:#9a69b1;background:rgba(154,105,177,.16)}.note-attachment-photo{width:34px;height:34px;overflow:hidden;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);flex:none}.note-attachment-photo img{width:100%;height:100%;object-fit:cover}.note-file-thumb{width:76px;height:76px;border-radius:11px}.note-file-preview{gap:8px}
+.note-file-thumb{padding:0;cursor:zoom-in;transition:transform .16s,box-shadow .16s}.note-file-thumb:hover{transform:scale(1.04);box-shadow:0 6px 18px rgba(25,16,30,.2)}.note-file-thumb:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.note-image-lightbox{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;padding:22px;background:rgba(13,10,17,.88);backdrop-filter:blur(10px)}.note-image-lightbox[hidden]{display:none!important}.note-image-dialog{position:relative;display:grid;justify-items:center;gap:12px;width:min(100%,1080px);max-height:100%;padding:48px 16px 16px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:#1c1722;box-shadow:0 28px 90px rgba(0,0,0,.48)}.note-image-large{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:9px}.note-image-caption{max-width:100%;overflow:hidden;color:#f7edf5;font-size:12px;text-overflow:ellipsis;white-space:nowrap}.note-image-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer}.note-image-close:hover{background:rgba(255,255,255,.16)}.note-image-close:focus-visible{outline:3px solid #ffd18b;outline-offset:2px}
+@media(max-width:560px){.note-image-lightbox{padding:12px}.note-image-dialog{padding:48px 10px 12px;border-radius:16px}.note-image-large{max-height:76vh}}
 </style>
 </head>
 <body>
@@ -836,6 +856,10 @@ html[data-theme="dark"] .sidebar .brand-icon{background:transparent;box-shadow:n
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       Bíblia
     </button>
+    <button class="nav-btn" data-nav="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L11 15l-4 1 1-4Z"/><path d="M8 7h4M8 11h2"/></svg>
+      Anotações
+    </button>
     <div class="side-foot">
       <div class="avatar" id="sideAvatar">?</div>
       <div style="min-width:0">
@@ -879,6 +903,7 @@ html[data-theme="dark"] .sidebar .brand-icon{background:transparent;box-shadow:n
       <button class="chip" data-nav="favorites">Favoritas</button>
       <button class="chip" data-nav="youtube">YouTube</button>
       <button class="chip" data-nav="bible">Bíblia</button>
+      <button class="chip" data-nav="notes">Anotações</button>
     </nav>
 
     <main>
@@ -1152,6 +1177,47 @@ html[data-theme="dark"] .sidebar .brand-icon{background:transparent;box-shadow:n
           </div>
         </div>
       </section>
+
+      <section id="page-notes" class="hidden">
+        <div class="notes-hero">
+          <div class="notes-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L11 15l-4 1 1-4Z"/><path d="M8 7h4M8 11h2"/></svg></div>
+          <div class="notes-hero-copy"><span class="notes-eyebrow">SEU CADERNO DAPLAY</span><h2>Ideias que merecem ficar.</h2><p>Guarde uma inspiração, um versículo ou aquilo que tocou seu coração.</p></div>
+          <div class="notes-total"><strong id="notesCount">0</strong><span>anotações<br>guardadas</span></div>
+        </div>
+
+        <div class="notes-layout">
+          <section class="card notes-editor-card" aria-labelledby="notesEditorHeading">
+            <div class="card-head notes-editor-head"><div><span class="notes-section-kicker">ESCREVA COM CALMA</span><h2 id="notesEditorHeading">Nova anotação</h2><p>Suas palavras ficam salvas neste aparelho.</p></div><span class="notes-editor-spark" aria-hidden="true">✦</span></div>
+            <form id="noteForm" class="notes-form">
+              <input type="hidden" id="noteId">
+              <label class="notes-label" for="noteTitle">Título</label>
+              <input class="input notes-title-input" id="noteTitle" maxlength="90" required placeholder="Ex.: Uma palavra para hoje">
+              <label class="notes-label" for="noteBody">Sua anotação</label>
+              <textarea class="input notes-body-input" id="noteBody" maxlength="5000" required placeholder="Escreva aqui sua reflexão, oração ou inspiração..." rows="7"></textarea>
+              <div class="notes-attachment-box">
+                <div class="notes-attachment-top"><div><span class="notes-label">Arquivos, fotos e músicas</span><span class="notes-color-hint">Escolha uma foto na galeria ou anexe documentos, MP3s e outros arquivos.</span></div><div class="notes-attach-actions"><label class="btn notes-attach-btn notes-gallery-btn" for="notePhotoFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Galeria</label><input id="notePhotoFiles" type="file" accept="image/*" multiple hidden><label class="btn notes-attach-btn" for="noteFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.82l8.49-8.48"/></svg>Arquivo</label><input id="noteFiles" type="file" multiple hidden></div></div>
+                <div class="note-attachment-list" id="noteAttachmentList" aria-live="polite"></div>
+              </div>
+              <div class="notes-color-block"><div><span class="notes-label">Escolha uma cor</span><span class="notes-color-hint">Toque para deixar seu caderno com a sua cara.</span></div><div class="note-palette" role="group" aria-label="Cor da anotação">
+                <button type="button" class="note-swatch selected" data-note-color="honey" aria-label="Dourado" aria-pressed="true"><span></span></button>
+                <button type="button" class="note-swatch" data-note-color="coral" aria-label="Coral" aria-pressed="false"><span></span></button>
+                <button type="button" class="note-swatch" data-note-color="rose" aria-label="Rosa" aria-pressed="false"><span></span></button>
+                <button type="button" class="note-swatch" data-note-color="lilac" aria-label="Lilás" aria-pressed="false"><span></span></button>
+                <button type="button" class="note-swatch" data-note-color="mint" aria-label="Verde" aria-pressed="false"><span></span></button>
+                <button type="button" class="note-swatch" data-note-color="sky" aria-label="Azul" aria-pressed="false"><span></span></button>
+              </div></div>
+              <div class="notes-form-actions"><button class="btn btn-primary" id="noteSaveBtn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Guardar anotação</button><button class="btn notes-cancel-btn" id="noteCancelBtn" type="button" hidden>Cancelar edição</button></div>
+            </form>
+          </section>
+
+          <section class="card notes-library-card" aria-labelledby="notesLibraryHeading">
+            <div class="card-head notes-library-head"><div><span class="notes-section-kicker">SEU CANTINHO</span><h2 id="notesLibraryHeading">Minhas anotações</h2><p>Encontre de novo o que escreveu.</p></div><span class="notes-book-icon" aria-hidden="true">✎</span></div>
+            <label class="notes-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="notesSearch" type="search" placeholder="Buscar por título ou palavra..." autocomplete="off" aria-label="Buscar anotações"></label>
+            <div class="notes-list-meta"><span id="notesResult" aria-live="polite">0 anotações</span><span class="notes-sort-label">Mais recentes</span></div>
+            <div class="notes-grid" id="notesGrid"></div>
+          </section>
+        </div>
+      </section>
     </main>
   </div>
 </div>
@@ -1306,6 +1372,7 @@ const LS_KEYS = {
   favorites: 'daplay.empty.favorites.v7',
   profile: 'daplay.empty.profile.v7',
   ytVideos: 'daplay.empty.ytvideos.v7',
+  notes: 'daplay.notes.v1',
   bibleVersion: 'daplay.bibleVersion.v2',
   bibleVersionKey: 'daplay.bibleVersionKey.v2'
 };
@@ -1325,6 +1392,7 @@ const state = {
   songs: loadJSON(LS_KEYS.songs, []),
   favorites: loadJSON(LS_KEYS.favorites, []),
   ytVideos: loadJSON(LS_KEYS.ytVideos, []),
+  notes: loadJSON(LS_KEYS.notes, []),
   currentId: null,
   currentType: 'local',
   currentYtVideoId: null,
@@ -1338,6 +1406,7 @@ const state = {
   bibleVersionKey: null
 };
 ['songs','favorites','ytVideos'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+if (!Array.isArray(state.notes)) state.notes = [];
 
 let ytFilter = 'all';
 
@@ -1413,7 +1482,8 @@ const PAGE_META = {
   home: { title: 'Início', sub: 'Sua música. Sua vibe.' },
   favorites: { title: 'Favoritas', sub: 'As músicas que você ama' },
   youtube: { title: 'YouTube', sub: 'Vídeos salvos' },
-  bible: { title: 'Bíblia Offline', sub: 'Leitura' }
+  bible: { title: 'Bíblia Offline', sub: 'Leitura' },
+  notes: { title: 'Anotações', sub: 'Um espaço para guardar o que inspira' }
 };
 
 function showPage(name) {
@@ -1426,7 +1496,380 @@ function showPage(name) {
   });
   const sub = $('pageSub');
   if (sub) sub.textContent = PAGE_META[name].sub;
+  if (name === 'notes') renderNotes();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const NOTE_COLORS = {
+  honey: '#d99b38', coral: '#d96c50', rose: '#c56486',
+  lilac: '#8864b0', mint: '#47896d', sky: '#4e82ae'
+};
+let selectedNoteColor = 'honey';
+let pendingNoteFiles = [];
+let removedNoteAttachmentIds = new Set();
+let notePreviewUrls = [];
+let notePreviewRenderId = 0;
+let noteDraftPreviewUrls = [];
+let noteImageViewerUrl = null;
+let noteImageViewerOpener = null;
+let noteImageViewerRequest = 0;
+let noteImagePreviousOverflow = '';
+
+function formatNoteDate(value) {
+  const date = new Date(value || Date.now());
+  if (Number.isNaN(date.getTime())) return 'Data não disponível';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+function persistNotes() {
+  saveJSON(LS_KEYS.notes, state.notes);
+}
+
+function noteFileIcon(isImage) {
+  return isImage
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>';
+}
+
+function isNoteImage(attachment) {
+  return String(attachment.type || '').startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|heic|heif|avif)$/i.test(String(attachment.name || ''));
+}
+
+function getDraftAttachments() {
+  const note = state.notes.find(item => item.id === $('noteId')?.value);
+  const saved = (note && Array.isArray(note.attachments) ? note.attachments : [])
+    .filter(attachment => !removedNoteAttachmentIds.has(attachment.id))
+    .map(attachment => ({ ...attachment, pending: false }));
+  const pending = pendingNoteFiles.map(item => ({
+    id: item.id, name: item.file.name, size: item.file.size, type: item.file.type, file: item.file, pending: true
+  }));
+  return saved.concat(pending);
+}
+
+function renderNoteAttachmentList() {
+  const list = $('noteAttachmentList');
+  if (!list) return;
+  noteDraftPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+  noteDraftPreviewUrls = [];
+  list.innerHTML = getDraftAttachments().map(attachment => {
+    const image = isNoteImage(attachment);
+    let imagePreview = '';
+    if (image && attachment.pending && attachment.file) {
+      const url = URL.createObjectURL(attachment.file);
+      noteDraftPreviewUrls.push(url);
+      imagePreview = '<span class="note-attachment-photo"><img src="' + url + '" alt="Prévia de ' + esc(attachment.name) + '"></span>';
+    }
+    return '<div class="note-attachment-item" data-draft-attachment="' + esc(attachment.id) + '">' + (imagePreview || '<span class="note-attachment-icon" aria-hidden="true">' + noteFileIcon(image) + '</span>') + '<span class="note-attachment-name" title="' + esc(attachment.name) + '">' + esc(attachment.name) + '</span><span class="note-attachment-size">' + esc(fmtSize(attachment.size) || 'Arquivo') + '</span><button class="note-attachment-remove" type="button" data-remove-draft-attachment="' + esc(attachment.id) + '" aria-label="Remover ' + esc(attachment.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>';
+  }).join('');
+}
+
+async function hydrateNoteImagePreviews(notes, renderId) {
+  for (const note of notes) {
+    const images = (Array.isArray(note.attachments) ? note.attachments : []).filter(isNoteImage).slice(0, 3);
+    for (const attachment of images) {
+      try {
+        const blob = await idbGet('blobs', attachment.key);
+        if (!blob) continue;
+        const url = URL.createObjectURL(blob);
+        if (renderId !== notePreviewRenderId) { URL.revokeObjectURL(url); return; }
+        const thumb = Array.from($('notesGrid').querySelectorAll('[data-note-preview]')).find(element => element.dataset.notePreview === attachment.id);
+        if (!thumb) { URL.revokeObjectURL(url); continue; }
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = attachment.name || 'Foto anexada';
+        image.loading = 'lazy';
+        thumb.replaceChildren(image);
+        notePreviewUrls.push(url);
+      } catch (error) { console.warn('Não foi possível exibir a prévia do anexo:', error); }
+    }
+  }
+}
+
+function ensureNoteImageViewer() {
+  let viewer = $('noteImageLightbox');
+  if (viewer) return viewer;
+  viewer = document.createElement('div');
+  viewer.id = 'noteImageLightbox';
+  viewer.className = 'note-image-lightbox';
+  viewer.hidden = true;
+  viewer.setAttribute('role', 'dialog');
+  viewer.setAttribute('aria-modal', 'true');
+  viewer.setAttribute('aria-label', 'Foto da anotação');
+  viewer.innerHTML = '<div class="note-image-dialog"><button class="note-image-close" type="button" aria-label="Fechar foto">×</button><img class="note-image-large" alt="Foto ampliada da anotação"><div class="note-image-caption"></div></div>';
+  document.body.appendChild(viewer);
+  viewer.querySelector('.note-image-close').addEventListener('click', closeNoteImageViewer);
+  viewer.addEventListener('click', event => { if (event.target === viewer) closeNoteImageViewer(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !viewer.hidden) closeNoteImageViewer();
+  });
+  return viewer;
+}
+
+async function openNoteImage(note, attachment, opener) {
+  const request = ++noteImageViewerRequest;
+  try {
+    const blob = await idbGet('blobs', attachment.key);
+    if (request !== noteImageViewerRequest) return;
+    if (!blob) { toast('Esta foto não foi encontrada neste aparelho.', 'error'); return; }
+    const viewer = ensureNoteImageViewer();
+    if (noteImageViewerUrl) URL.revokeObjectURL(noteImageViewerUrl);
+    noteImageViewerUrl = URL.createObjectURL(blob);
+    noteImageViewerOpener = opener;
+    noteImagePreviousOverflow = document.body.style.overflow;
+    viewer.querySelector('.note-image-large').src = noteImageViewerUrl;
+    viewer.querySelector('.note-image-caption').textContent = attachment.name || note.title || 'Foto da anotação';
+    viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    viewer.querySelector('.note-image-close').focus();
+  } catch (error) {
+    console.error('Não foi possível abrir a foto da anotação:', error);
+    toast('Não foi possível abrir esta foto.', 'error');
+  }
+}
+
+function closeNoteImageViewer() {
+  noteImageViewerRequest++;
+  const viewer = $('noteImageLightbox');
+  if (viewer) {
+    viewer.hidden = true;
+    viewer.querySelector('.note-image-large').removeAttribute('src');
+  }
+  if (noteImageViewerUrl) { URL.revokeObjectURL(noteImageViewerUrl); noteImageViewerUrl = null; }
+  document.body.style.overflow = noteImagePreviousOverflow;
+  if (noteImageViewerOpener && noteImageViewerOpener.isConnected) noteImageViewerOpener.focus();
+  noteImageViewerOpener = null;
+}
+
+function renderNotes() {
+  const grid = $('notesGrid');
+  if (!grid) return;
+  notePreviewRenderId++;
+  notePreviewUrls.forEach(url => URL.revokeObjectURL(url));
+  notePreviewUrls = [];
+  const currentRenderId = notePreviewRenderId;
+  const query = ($('notesSearch')?.value || '').trim().toLocaleLowerCase('pt-BR');
+  const notes = state.notes.slice().sort((a, b) =>
+    new Date(b.updatedAt || b.createdAt || 0).getTime() - new Date(a.updatedAt || a.createdAt || 0).getTime()
+  );
+  const filtered = query ? notes.filter(note => (String(note.title || '') + ' ' + String(note.body || '')).toLocaleLowerCase('pt-BR').includes(query)) : notes;
+  const count = $('notesCount');
+  if (count) count.textContent = String(state.notes.length);
+  const result = $('notesResult');
+  if (result) result.textContent = query ? filtered.length + (filtered.length === 1 ? ' resultado' : ' resultados') : state.notes.length + (state.notes.length === 1 ? ' anotação' : ' anotações');
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="notes-empty"><div class="notes-empty-icon" aria-hidden="true">✎</div><strong>' + (query ? 'Nada encontrado por aqui' : 'Seu caderno começa com uma ideia') + '</strong><span>' + (query ? 'Tente buscar por outro título ou palavra.' : 'Escreva sua primeira anotação no formulário ao lado.') + '</span></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(note => {
+    const color = Object.prototype.hasOwnProperty.call(NOTE_COLORS, note.color) ? note.color : 'honey';
+    const date = formatNoteDate(note.createdAt);
+    const attachments = Array.isArray(note.attachments) ? note.attachments : [];
+    const noteImages = attachments.filter(isNoteImage);
+    const previews = noteImages.slice(0, 3);
+    const previewHtml = previews.length ? '<div class="note-file-preview" aria-label="Galeria de fotos da anotação">' + previews.map(attachment => '<button class="note-file-thumb" type="button" data-note-preview="' + esc(attachment.id) + '" aria-label="Ampliar foto: ' + esc(attachment.name || 'Foto anexada') + '" title="Toque para ampliar: ' + esc(attachment.name || 'Foto anexada') + '">' + noteFileIcon(true) + '</button>').join('') + (noteImages.length > 3 ? '<span class="note-attachment-size">+' + (noteImages.length - 3) + '</span>' : '') + '</div>' : '';
+    const fileHtml = attachments.length ? '<details class="note-files"><summary>📎 ' + attachments.length + (attachments.length === 1 ? ' arquivo anexado' : ' arquivos anexados') + '</summary><div class="note-file-links">' + attachments.map(attachment => {
+      const image = isNoteImage(attachment);
+      return '<button class="note-file-link" type="button" data-note-file-id="' + esc(attachment.id) + '">' + noteFileIcon(image) + '<span>' + esc(attachment.name || 'Arquivo') + '</span><small>' + esc(fmtSize(attachment.size) || '') + '</small></button>';
+    }).join('') + '</div></details>' : '';
+    return '<article class="note-card" data-note-color="' + color + '" data-note-id="' + esc(note.id) + '">' +
+      '<div class="note-card-top"><time class="note-card-date" datetime="' + esc(note.createdAt || '') + '">Criada em ' + esc(date) + '</time><span class="note-color-dot" aria-hidden="true"></span></div>' +
+      '<h3 class="note-card-title">' + esc(note.title || 'Sem título') + '</h3>' +
+      '<p class="note-card-body">' + esc(note.body || '') + '</p>' +
+      previewHtml + fileHtml +
+      '<div class="note-card-actions"><button class="note-action" type="button" data-note-share aria-label="Compartilhar ' + esc(note.title || 'anotação') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>Enviar</button><button class="note-action" type="button" data-note-action="edit" aria-label="Editar ' + esc(note.title || 'anotação') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Editar</button><button class="note-action delete" type="button" data-note-action="delete" aria-label="Excluir ' + esc(note.title || 'anotação') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>Excluir</button></div>' +
+      '</article>';
+  }).join('');
+  hydrateNoteImagePreviews(filtered, currentRenderId);
+}
+
+function resetNoteForm() {
+  const form = $('noteForm');
+  if (!form) return;
+  form.reset();
+  $('noteId').value = '';
+  $('notesEditorHeading').textContent = 'Nova anotação';
+  $('noteSaveBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Guardar anotação';
+  $('noteCancelBtn').hidden = true;
+  pendingNoteFiles = [];
+  removedNoteAttachmentIds = new Set();
+  $('noteFiles').value = '';
+  $('notePhotoFiles').value = '';
+  renderNoteAttachmentList();
+  setNoteColor('honey');
+}
+
+function setNoteColor(color) {
+  selectedNoteColor = Object.prototype.hasOwnProperty.call(NOTE_COLORS, color) ? color : 'honey';
+  document.querySelectorAll('.note-swatch').forEach(button => {
+    const selected = button.dataset.noteColor === selectedNoteColor;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  });
+}
+
+function editNote(note) {
+  pendingNoteFiles = [];
+  removedNoteAttachmentIds = new Set();
+  $('noteId').value = note.id;
+  $('noteTitle').value = note.title || '';
+  $('noteBody').value = note.body || '';
+  $('notesEditorHeading').textContent = 'Editar anotação';
+  $('noteSaveBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Salvar alterações';
+  $('noteCancelBtn').hidden = false;
+  renderNoteAttachmentList();
+  setNoteColor(note.color);
+  $('noteTitle').focus();
+  $('noteForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function saveNote(event) {
+  event.preventDefault();
+  const title = $('noteTitle').value.trim();
+  const body = $('noteBody').value.trim();
+  if (!title || !body) { toast('Preencha o título e a anotação.', 'error'); return; }
+  const now = new Date().toISOString();
+  const id = $('noteId').value;
+  const existing = id ? state.notes.find(note => note.id === id) : null;
+  const noteId = existing ? existing.id : uid('note');
+  const saveButton = $('noteSaveBtn');
+  saveButton.disabled = true;
+  const addedAttachments = [];
+  try {
+    for (const item of pendingNoteFiles) {
+      const key = 'daplay.note.' + noteId + '.attachment.' + item.id;
+      await idbPut('blobs', key, item.file);
+      addedAttachments.push({ id: item.id, key, name: item.file.name, size: item.file.size, type: item.file.type || 'application/octet-stream' });
+    }
+  } catch (error) {
+    await Promise.all(addedAttachments.map(attachment => idbDel('blobs', attachment.key).catch(() => {})));
+    console.error('Falha ao salvar anexo da anotação:', error);
+    toast('Não foi possível guardar os arquivos. Verifique o espaço disponível neste aparelho.', 'error');
+    saveButton.disabled = false;
+    return;
+  }
+  const keptAttachments = (existing && Array.isArray(existing.attachments) ? existing.attachments : []).filter(attachment => !removedNoteAttachmentIds.has(attachment.id));
+  const updatedNote = {
+    id: noteId, title, body, color: selectedNoteColor,
+    createdAt: existing ? existing.createdAt : now,
+    updatedAt: now,
+    attachments: keptAttachments.concat(addedAttachments)
+  };
+  if (existing) state.notes = state.notes.map(note => note.id === existing.id ? updatedNote : note);
+  else state.notes.push(updatedNote);
+  const removedAttachments = existing && Array.isArray(existing.attachments) ? existing.attachments.filter(attachment => removedNoteAttachmentIds.has(attachment.id)) : [];
+  persistNotes();
+  await Promise.all(removedAttachments.map(attachment => idbDel('blobs', attachment.key).catch(() => {})));
+  saveButton.disabled = false;
+  toast(existing ? 'Anotação atualizada.' : 'Anotação guardada no seu caderno.', 'success');
+  resetNoteForm();
+  renderNotes();
+}
+
+function downloadNoteTextFile(note) {
+  const text = (note.title || 'Anotação Daplay') + '\n\n' + (note.body || '') + '\n';
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'anotacao-daplay.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function addFilesToNote(fileList, imagesOnly) {
+  const files = Array.from(fileList || []);
+  const accepted = imagesOnly ? files.filter(file => isNoteImage({ name: file.name, type: file.type })) : files;
+  if (!accepted.length) {
+    toast(imagesOnly ? 'A galeria não encontrou fotos compatíveis.' : 'Nenhum arquivo foi selecionado.', 'info');
+    return;
+  }
+  if (imagesOnly && accepted.length < files.length) toast('Alguns itens foram ignorados porque não eram imagens.', 'info');
+  accepted.forEach(file => pendingNoteFiles.push({ id: uid('att'), file }));
+  renderNoteAttachmentList();
+}
+
+async function shareNote(note) {
+  const shareText = (note.title || 'Anotação Daplay') + '\n\n' + (note.body || '');
+  const attachments = Array.isArray(note.attachments) ? note.attachments : [];
+  const files = [];
+  try {
+    for (const attachment of attachments) {
+      const blob = await idbGet('blobs', attachment.key);
+      if (!blob) throw new Error('Anexo não encontrado: ' + (attachment.name || 'arquivo'));
+      files.push(new File([blob], attachment.name || 'anexo', { type: blob.type || attachment.type || 'application/octet-stream', lastModified: Date.now() }));
+    }
+  } catch (error) {
+    console.error('Falha ao preparar compartilhamento:', error);
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: note.title || 'Anotação Daplay', text: shareText });
+        toast('O texto foi compartilhado. Não consegui incluir os anexos; eles continuam na anotação.', 'info');
+        return;
+      } catch (shareError) {
+        if (shareError && shareError.name === 'AbortError') return;
+      }
+    }
+    downloadNoteTextFile(note);
+    toast('Não consegui incluir os anexos. Baixei a anotação em texto; os arquivos continuam na lista.', 'info');
+    return;
+  }
+
+  if (typeof navigator.share !== 'function') {
+    downloadNoteTextFile(note);
+    toast('Este APK não abriu o compartilhamento. Baixei a anotação em texto; os anexos podem ser baixados na própria anotação.', 'info');
+    return;
+  }
+
+  let canShareFiles = false;
+  try { canShareFiles = files.length > 0 && typeof navigator.canShare === 'function' && navigator.canShare({ files }); } catch (error) { canShareFiles = false; }
+  const shareData = canShareFiles
+    ? { title: note.title || 'Anotação Daplay', text: shareText, files }
+    : { title: note.title || 'Anotação Daplay', text: shareText };
+  try {
+    await navigator.share(shareData);
+    if (attachments.length && !canShareFiles) {
+      toast('O texto foi enviado. Este APK não aceita anexos nesse compartilhamento; abra “arquivos anexados” para baixá-los e enviá-los.', 'info');
+    } else {
+      toast(attachments.length ? 'Anotação e anexos enviados para compartilhar.' : 'Anotação enviada para compartilhar.', 'success');
+    }
+  } catch (error) {
+    if (error && error.name === 'AbortError') return;
+    console.error('Falha ao compartilhar anotação:', error);
+    if (attachments.length && canShareFiles) {
+      try {
+        await navigator.share({ title: note.title || 'Anotação Daplay', text: shareText });
+        toast('O APK recusou os anexos. O texto foi compartilhado; você pode baixar os arquivos pela anotação.', 'info');
+        return;
+      } catch (fallbackError) {
+        if (fallbackError && fallbackError.name === 'AbortError') return;
+      }
+    }
+    downloadNoteTextFile(note);
+    toast('Não foi possível abrir o compartilhamento. Baixei a anotação em texto; os anexos continuam disponíveis na lista.', 'error');
+  }
+}
+
+async function downloadNoteAttachment(note, attachment) {
+  try {
+    const blob = await idbGet('blobs', attachment.key);
+    if (!blob) { toast('Este arquivo não foi encontrado neste aparelho.', 'error'); return; }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = attachment.name || 'anexo-daplay';
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (error) {
+    console.error('Falha ao abrir anexo:', error);
+    toast('Não foi possível abrir este arquivo.', 'error');
+  }
 }
 
 function getAudioDuration(file) {
@@ -2267,6 +2710,74 @@ document.querySelectorAll('[data-nav]').forEach(b => {
   b.addEventListener('click', () => showPage(b.dataset.nav));
 });
 
+document.querySelectorAll('.note-swatch').forEach(button => {
+  button.addEventListener('click', () => setNoteColor(button.dataset.noteColor));
+});
+$('noteForm').addEventListener('submit', saveNote);
+$('noteCancelBtn').addEventListener('click', resetNoteForm);
+$('notesSearch').addEventListener('input', renderNotes);
+$('noteFiles').addEventListener('change', event => {
+  addFilesToNote(event.target.files, false);
+  event.target.value = '';
+});
+$('notePhotoFiles').addEventListener('change', event => {
+  addFilesToNote(event.target.files, true);
+  event.target.value = '';
+});
+$('noteAttachmentList').addEventListener('click', event => {
+  const button = event.target.closest('[data-remove-draft-attachment]');
+  if (!button) return;
+  const attachmentId = button.dataset.removeDraftAttachment;
+  const pendingIndex = pendingNoteFiles.findIndex(item => item.id === attachmentId);
+  if (pendingIndex >= 0) pendingNoteFiles.splice(pendingIndex, 1);
+  else removedNoteAttachmentIds.add(attachmentId);
+  renderNoteAttachmentList();
+});
+$('notesGrid').addEventListener('click', event => {
+  const previewButton = event.target.closest('[data-note-preview]');
+  if (previewButton) {
+    const card = previewButton.closest('[data-note-id]');
+    const note = state.notes.find(item => item.id === card?.dataset.noteId);
+    const attachment = note && Array.isArray(note.attachments) ? note.attachments.find(item => item.id === previewButton.dataset.notePreview) : null;
+    if (note && attachment && isNoteImage(attachment)) openNoteImage(note, attachment, previewButton);
+    return;
+  }
+  const fileButton = event.target.closest('[data-note-file-id]');
+  if (fileButton) {
+    const card = fileButton.closest('[data-note-id]');
+    const note = state.notes.find(item => item.id === card?.dataset.noteId);
+    const attachment = note && Array.isArray(note.attachments) ? note.attachments.find(item => item.id === fileButton.dataset.noteFileId) : null;
+    if (note && attachment) downloadNoteAttachment(note, attachment);
+    return;
+  }
+  const shareButton = event.target.closest('[data-note-share]');
+  if (shareButton) {
+    const card = shareButton.closest('[data-note-id]');
+    const note = state.notes.find(item => item.id === card?.dataset.noteId);
+    if (note) {
+      shareButton.disabled = true;
+      shareNote(note).finally(() => { shareButton.disabled = false; });
+    }
+    return;
+  }
+  const button = event.target.closest('[data-note-action]');
+  if (!button) return;
+  const card = button.closest('[data-note-id]');
+  const note = state.notes.find(item => item.id === card?.dataset.noteId);
+  if (!note) return;
+  if (button.dataset.noteAction === 'edit') editNote(note);
+  if (button.dataset.noteAction === 'delete') {
+    if (!confirm('Excluir a anotação “' + note.title + '”? Essa ação não pode ser desfeita.')) return;
+    const attachments = Array.isArray(note.attachments) ? note.attachments.slice() : [];
+    state.notes = state.notes.filter(item => item.id !== note.id);
+    persistNotes();
+    attachments.forEach(attachment => idbDel('blobs', attachment.key).catch(() => {}));
+    renderNotes();
+    if ($('noteId').value === note.id) resetNoteForm();
+    toast('Anotação excluída.', 'success');
+  }
+});
+
 $('themeToggle').addEventListener('click', () => {
   const html = document.documentElement;
   const current = html.getAttribute('data-theme');
@@ -2394,6 +2905,7 @@ loadProfile();
 updateStats();
 renderAll();
 renderPlayer();
+renderNotes();
 updateVolumeUI();
 loadBibleFromStorage();
 </script>

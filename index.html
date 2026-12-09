@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4efe5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Daplay">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/daplay-192.svg">
+<link rel="apple-touch-icon" href="./icons/daplay-192.svg">
 <title>Daplay — Louvor e Palavra</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M62 26v34a10 10 0 1 1-6-9V36l-18 5v26a10 10 0 1 1-6-9V36l30-10z' fill='%2306070d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1235,7 +1242,7 @@ html[data-theme="dark"] .notes-hero{border-color:rgba(255,230,205,.1);background
 <div class="player" id="player">
   <div class="np">
     <div class="np-cover" id="npCover">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="daplaySidebarMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#daplaySidebarMark)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><defs></defs><circle cx="50" cy="50" r="43" fill="#d88a69"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>
     </div>
     <div class="np-info">
       <div class="np-title" id="npTitle">Nada tocando</div>
@@ -1323,7 +1330,7 @@ const ICONS = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   heartFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-  note: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="daplaySidebarMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#daplaySidebarMark)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>',
+  note: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><defs></defs><circle cx="50" cy="50" r="43" fill="#d88a69"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>',
   list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
   volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
   volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
@@ -1914,10 +1921,13 @@ async function importFiles(fileList) {
       const id = uid('song');
       const duration = await getAudioDuration(file);
       const song = { id, name: file.name.replace(/\.[^.]+$/, ''), size: file.size, duration, addedAt: Date.now() };
-      try { await idbPut('blobs', id, file); } catch (e) { console.warn('IDB falhou', e); }
+      await idbPut('blobs', id, file);
       state.songs.push(song);
       added++;
-    } catch (e) { console.error('Erro', file.name, e); }
+    } catch (e) {
+      console.error('Erro ao importar', file.name, e);
+      toast('Não foi possível armazenar ' + file.name + '. Verifique o espaço disponível e as permissões do navegador.', 'error');
+    }
   }
   saveJSON(LS_KEYS.songs, state.songs);
   renderAll(); updateStats();
@@ -1984,8 +1994,14 @@ function prevTrack() {
 
 audio.addEventListener('timeupdate', updateProgress);
 audio.addEventListener('loadedmetadata', updateProgress);
-audio.addEventListener('play', () => { renderPlayer(); renderAll(); });
-audio.addEventListener('pause', () => { renderPlayer(); renderAll(); });
+audio.addEventListener('play', () => {
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+  renderPlayer(); renderAll();
+});
+audio.addEventListener('pause', () => {
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  renderPlayer(); renderAll();
+});
 audio.addEventListener('ended', () => nextTrack(true));
 audio.addEventListener('error', () => { if (state.currentId) toast('Erro ao reproduzir.', 'error'); });
 
@@ -2257,18 +2273,19 @@ async function installBible() {
   const originalHTML = btn.innerHTML;
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Baixando...';
   if (progress) { progress.style.display = 'block'; fill.style.width = '20%'; }
+  const installVersion = selectedBibleVersion;
   try {
-    const raw = await fetchBibleData(selectedBibleVersion);
+    const raw = await fetchBibleData(installVersion);
     if (fill) fill.style.width = '70%';
     const converted = convertBibleJson(raw);
     await idbPut('meta', 'bibleData', converted);
-    const label = BIBLE_VERSIONS[selectedBibleVersion].label;
+    const label = BIBLE_VERSIONS[installVersion].label;
     try {
       localStorage.setItem(LS_KEYS.bibleVersion, label);
-      localStorage.setItem(LS_KEYS.bibleVersionKey, selectedBibleVersion);
+      localStorage.setItem(LS_KEYS.bibleVersionKey, installVersion);
     } catch {}
     state.bibleData = converted;
-    state.bibleVersionKey = selectedBibleVersion;
+    state.bibleVersionKey = installVersion;
     state.bibleInited = false;
     if (fill) fill.style.width = '100%';
     setTimeout(() => { if (progress) progress.style.display = 'none'; }, 600);
@@ -2573,6 +2590,13 @@ function initBibleReader() {
         });
       } else {
         const needle = normalizeBibleSearch(query);
+        if (!needle) {
+          const status = document.createElement('div');
+          status.className = 'bible-search-status';
+          status.textContent = 'Digite ao menos uma palavra ou uma referência válida.';
+          searchResults.appendChild(status);
+          return;
+        }
         books.forEach(book => {
           Object.keys(state.bibleData[book]).map(Number).sort((a, b) => a - b).forEach(chapter => {
             (state.bibleData[book][chapter] || []).forEach((text, index) => {
@@ -2640,11 +2664,11 @@ function initBibleReader() {
 
   bookSel.onchange = () => { stopBibleAudio(true); updateChapters(); };
   chapSel.onchange = () => { stopBibleAudio(true); renderChapter(); };
-  if (speakBtn) speakBtn.addEventListener('click', startBibleAudio);
-  if (pauseBtn) pauseBtn.addEventListener('click', toggleBibleAudioPause);
-  if (stopBtn) stopBtn.addEventListener('click', () => stopBibleAudio(true));
-  if (searchForm) searchForm.addEventListener('submit', (event) => { event.preventDefault(); searchBible(searchInput.value); });
-  if (searchResults) searchResults.addEventListener('click', (event) => {
+  if (speakBtn) speakBtn.onclick = startBibleAudio;
+  if (pauseBtn) pauseBtn.onclick = toggleBibleAudioPause;
+  if (stopBtn) stopBtn.onclick = () => stopBibleAudio(true);
+  if (searchForm) searchForm.onsubmit = (event) => { event.preventDefault(); searchBible(searchInput.value); };
+  if (searchResults) searchResults.onclick = (event) => {
     const result = event.target.closest('[data-search-book]');
     if (!result) return;
     stopBibleAudio(true);
@@ -2652,7 +2676,7 @@ function initBibleReader() {
     updateChapters();
     chapSel.value = result.dataset.searchChapter;
     renderChapter(result.dataset.searchVerse);
-  });
+  };
   if (prevBtn) prevBtn.onclick = goPrev;
   if (nextBtn) nextBtn.onclick = goNext;
 
@@ -2793,10 +2817,12 @@ $('themeToggle').addEventListener('click', () => {
   const current = html.getAttribute('data-theme');
   const next = current === 'light' ? 'dark' : 'light';
   html.setAttribute('data-theme', next);
-  localStorage.setItem('daplay.theme', next);
+  try { localStorage.setItem('daplay.theme', next); } catch (error) { console.warn('Não foi possível salvar o tema:', error); }
 });
-const savedTheme = localStorage.getItem('daplay.theme');
-if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+try {
+  const savedTheme = localStorage.getItem('daplay.theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+} catch (error) { console.warn('Armazenamento local indisponível; usando tema padrão.', error); }
 
 $('homeImportBtn').addEventListener('click', () => $('fileInput').click());
 $('heroBibleBtn').addEventListener('click', () => showPage('bible'));
@@ -2911,6 +2937,13 @@ document.querySelectorAll('.bible-version-option').forEach(opt => {
 });
 
 setupMediaSession();
+// PWA: necessário servir por HTTPS (ou localhost). O SW mantém a interface instalável/offline;
+// a reprodução em segundo plano é feita pelo elemento de áudio + Media Session API.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('PWA: não foi possível registrar o service worker.', error));
+  }, { once: true });
+}
 loadProfile();
 updateStats();
 renderAll();
@@ -2959,7 +2992,7 @@ if (!configReady) {
     const auth = authSdk.getAuth(app);
     const db = dbSdk.getFirestore(app);
     const { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } = authSdk;
-    const { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc } = dbSdk;
+    const { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc, writeBatch } = dbSdk;
     let stopLicenseWatch = null;
     let stopAdminRequestWatch = null;
     let isAdminSession = false;
@@ -3049,9 +3082,13 @@ if (!configReady) {
 
     async function manageLicense(uid, email, allow) {
       try {
-        if (allow) await setDoc(doc(db, 'licenses', uid), { approved: true, email, approvedAt: serverTimestamp() });
-        else await deleteDoc(doc(db, 'licenses', uid));
-        await updateDoc(doc(db, 'accessRequests', uid), { status: allow ? 'approved' : 'revoked' });
+        const batch = writeBatch(db);
+        const licenseRef = doc(db, 'licenses', uid);
+        const requestRef = doc(db, 'accessRequests', uid);
+        if (allow) batch.set(licenseRef, { approved: true, email, approvedAt: serverTimestamp() });
+        else batch.delete(licenseRef);
+        batch.update(requestRef, { status: allow ? 'approved' : 'revoked' });
+        await batch.commit();
         say(allow ? 'Acesso autorizado.' : 'Acesso revogado.');
         await loadAdminRequests();
       } catch (error) {
